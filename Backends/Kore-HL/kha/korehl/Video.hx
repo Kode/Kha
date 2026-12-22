@@ -57,39 +57,39 @@ class Video extends kha.Video {
 		kinc_video_unload(_video);
 	}
 
-	@:hlNative("std", "kinc_video_create") static function kinc_video_create(filename: hl.Bytes): Pointer {
+	@:hlNative("kha", "kinc_video_create") static function kinc_video_create(filename: hl.Bytes): Pointer {
 		return null;
 	}
 
-	@:hlNative("std", "kinc_video_play") static function kinc_video_play(video: Pointer): Void {}
+	@:hlNative("kha", "kinc_video_play") static function kinc_video_play(video: Pointer): Void {}
 
-	@:hlNative("std", "kinc_video_pause") static function kinc_video_pause(video: Pointer): Void {}
+	@:hlNative("kha", "kinc_video_pause") static function kinc_video_pause(video: Pointer): Void {}
 
-	@:hlNative("std", "kinc_video_stop") static function kinc_video_stop(video: Pointer): Void {}
+	@:hlNative("kha", "kinc_video_stop") static function kinc_video_stop(video: Pointer): Void {}
 
-	@:hlNative("std", "kinc_video_get_duration") static function kinc_video_get_duration(video: Pointer): Int {
+	@:hlNative("kha", "kinc_video_get_duration") static function kinc_video_get_duration(video: Pointer): Int {
 		return 0;
 	}
 
-	@:hlNative("std", "kinc_video_get_position") static function kinc_video_get_position(video: Pointer): Int {
+	@:hlNative("kha", "kinc_video_get_position") static function kinc_video_get_position(video: Pointer): Int {
 		return 0;
 	}
 
-	@:hlNative("std", "kinc_video_set_position") static function kinc_video_set_position(video: Pointer, value: Int): Int {
+	@:hlNative("kha", "kinc_video_set_position") static function kinc_video_set_position(video: Pointer, value: Int): Int {
 		return 0;
 	}
 
-	@:hlNative("std", "kinc_video_is_finished") static function kinc_video_is_finished(video: Pointer): Bool {
+	@:hlNative("kha", "kinc_video_is_finished") static function kinc_video_is_finished(video: Pointer): Bool {
 		return false;
 	}
 
-	@:hlNative("std", "kinc_video_width") static function kinc_video_width(video: Pointer): Int {
+	@:hlNative("kha", "kinc_video_width") static function kinc_video_width(video: Pointer): Int {
 		return 0;
 	}
 
-	@:hlNative("std", "kinc_video_height") static function kinc_video_height(video: Pointer): Int {
+	@:hlNative("kha", "kinc_video_height") static function kinc_video_height(video: Pointer): Int {
 		return 0;
 	}
 
-	@:hlNative("std", "kinc_video_unload") static function kinc_video_unload(video: Pointer): Void {}
+	@:hlNative("kha", "kinc_video_unload") static function kinc_video_unload(video: Pointer): Void {}
 }

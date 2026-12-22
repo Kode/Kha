@@ -72,109 +72,109 @@ static kinc_g4_render_target_format_t convertColorAttachment(int format) {
 	}
 }
 
-vbyte *hl_kinc_create_vertexshader(vbyte *data, int length) {
+HL_PRIM vbyte *HL_NAME(kinc_create_vertexshader)(vbyte *data, int length) {
 	kinc_g4_shader_t *shader = (kinc_g4_shader_t *)malloc(sizeof(kinc_g4_shader_t));
 	kinc_g4_shader_init(shader, data, length, KINC_G4_SHADER_TYPE_VERTEX);
 	return (vbyte *)shader;
 }
 
-vbyte *hl_kinc_create_fragmentshader(vbyte *data, int length) {
+HL_PRIM vbyte *HL_NAME(kinc_create_fragmentshader)(vbyte *data, int length) {
 	kinc_g4_shader_t *shader = (kinc_g4_shader_t *)malloc(sizeof(kinc_g4_shader_t));
 	kinc_g4_shader_init(shader, data, length, KINC_G4_SHADER_TYPE_FRAGMENT);
 	return (vbyte *)shader;
 }
 
-vbyte *hl_kinc_create_geometryshader(vbyte *data, int length) {
+HL_PRIM vbyte *HL_NAME(kinc_create_geometryshader)(vbyte *data, int length) {
 	kinc_g4_shader_t *shader = (kinc_g4_shader_t *)malloc(sizeof(kinc_g4_shader_t));
 	kinc_g4_shader_init(shader, data, length, KINC_G4_SHADER_TYPE_GEOMETRY);
 	return (vbyte *)shader;
 }
 
-vbyte *hl_kinc_create_tesscontrolshader(vbyte *data, int length) {
+HL_PRIM vbyte *HL_NAME(kinc_create_tesscontrolshader)(vbyte *data, int length) {
 	kinc_g4_shader_t *shader = (kinc_g4_shader_t *)malloc(sizeof(kinc_g4_shader_t));
 	kinc_g4_shader_init(shader, data, length, KINC_G4_SHADER_TYPE_TESSELLATION_CONTROL);
 	return (vbyte *)shader;
 }
 
-vbyte *hl_kinc_create_tessevalshader(vbyte *data, int length) {
+HL_PRIM vbyte *HL_NAME(kinc_create_tessevalshader)(vbyte *data, int length) {
 	kinc_g4_shader_t *shader = (kinc_g4_shader_t *)malloc(sizeof(kinc_g4_shader_t));
 	kinc_g4_shader_init(shader, data, length, KINC_G4_SHADER_TYPE_TESSELLATION_EVALUATION);
 	return (vbyte *)shader;
 }
 
-vbyte *hl_kinc_vertexshader_from_source(vbyte *source) {
+HL_PRIM vbyte *HL_NAME(kinc_vertexshader_from_source)(vbyte *source) {
 	kinc_g4_shader_t *shader = (kinc_g4_shader_t *)malloc(sizeof(kinc_g4_shader_t));
 	kinc_g4_shader_init_from_source(shader, (char *)source, KINC_G4_SHADER_TYPE_VERTEX);
 	return (vbyte *)shader;
 }
 
-vbyte *hl_kinc_fragmentshader_from_source(vbyte *source) {
+HL_PRIM vbyte *HL_NAME(kinc_fragmentshader_from_source)(vbyte *source) {
 	kinc_g4_shader_t *shader = (kinc_g4_shader_t *)malloc(sizeof(kinc_g4_shader_t));
 	kinc_g4_shader_init_from_source(shader, (char *)source, KINC_G4_SHADER_TYPE_FRAGMENT);
 	return (vbyte *)shader;
 }
 
-vbyte *hl_kinc_geometryshader_from_source(vbyte *source) {
+HL_PRIM vbyte *HL_NAME(kinc_geometryshader_from_source)(vbyte *source) {
 	kinc_g4_shader_t *shader = (kinc_g4_shader_t *)malloc(sizeof(kinc_g4_shader_t));
 	kinc_g4_shader_init_from_source(shader, (char *)source, KINC_G4_SHADER_TYPE_GEOMETRY);
 	return (vbyte *)shader;
 }
 
-vbyte *hl_kinc_tesscontrolshader_from_source(vbyte *source) {
+HL_PRIM vbyte *HL_NAME(kinc_tesscontrolshader_from_source)(vbyte *source) {
 	kinc_g4_shader_t *shader = (kinc_g4_shader_t *)malloc(sizeof(kinc_g4_shader_t));
 	kinc_g4_shader_init_from_source(shader, (char *)source, KINC_G4_SHADER_TYPE_TESSELLATION_CONTROL);
 	return (vbyte *)shader;
 }
 
-vbyte *hl_kinc_tessevalshader_from_source(vbyte *source) {
+HL_PRIM vbyte *HL_NAME(kinc_tessevalshader_from_source)(vbyte *source) {
 	kinc_g4_shader_t *shader = (kinc_g4_shader_t *)malloc(sizeof(kinc_g4_shader_t));
 	kinc_g4_shader_init_from_source(shader, (char *)source, KINC_G4_SHADER_TYPE_TESSELLATION_EVALUATION);
 	return (vbyte *)shader;
 }
 
-vbyte *hl_kinc_create_pipeline() {
+HL_PRIM vbyte *HL_NAME(kinc_create_pipeline)() {
 	kinc_g4_pipeline_t *pipeline = (kinc_g4_pipeline_t *)malloc(sizeof(kinc_g4_pipeline_t));
 	kinc_g4_pipeline_init(pipeline);
 	return (vbyte *)pipeline;
 }
 
-void hl_kinc_delete_pipeline(vbyte *pipeline) {
+HL_PRIM void HL_NAME(kinc_delete_pipeline)(vbyte *pipeline) {
 	kinc_g4_pipeline_t *pipe = (kinc_g4_pipeline_t *)pipeline;
 	kinc_g4_pipeline_destroy(pipe);
 	free(pipe);
 }
 
-void hl_kinc_pipeline_set_vertex_shader(vbyte *pipeline, vbyte *shader) {
+HL_PRIM void HL_NAME(kinc_pipeline_set_vertex_shader)(vbyte *pipeline, vbyte *shader) {
 	kinc_g4_pipeline_t *pipe = (kinc_g4_pipeline_t *)pipeline;
 	kinc_g4_shader_t *sh = (kinc_g4_shader_t *)shader;
 	pipe->vertex_shader = sh;
 }
 
-void hl_kinc_pipeline_set_fragment_shader(vbyte *pipeline, vbyte *shader) {
+HL_PRIM void HL_NAME(kinc_pipeline_set_fragment_shader)(vbyte *pipeline, vbyte *shader) {
 	kinc_g4_pipeline_t *pipe = (kinc_g4_pipeline_t *)pipeline;
 	kinc_g4_shader_t *sh = (kinc_g4_shader_t *)shader;
 	pipe->fragment_shader = sh;
 }
 
-void hl_kinc_pipeline_set_geometry_shader(vbyte *pipeline, vbyte *shader) {
+HL_PRIM void HL_NAME(kinc_pipeline_set_geometry_shader)(vbyte *pipeline, vbyte *shader) {
 	kinc_g4_pipeline_t *pipe = (kinc_g4_pipeline_t *)pipeline;
 	kinc_g4_shader_t *sh = (kinc_g4_shader_t *)shader;
 	pipe->geometry_shader = sh;
 }
 
-void hl_kinc_pipeline_set_tesscontrol_shader(vbyte *pipeline, vbyte *shader) {
+HL_PRIM void HL_NAME(kinc_pipeline_set_tesscontrol_shader)(vbyte *pipeline, vbyte *shader) {
 	kinc_g4_pipeline_t *pipe = (kinc_g4_pipeline_t *)pipeline;
 	kinc_g4_shader_t *sh = (kinc_g4_shader_t *)shader;
 	pipe->tessellation_control_shader = sh;
 }
 
-void hl_kinc_pipeline_set_tesseval_shader(vbyte *pipeline, vbyte *shader) {
+HL_PRIM void HL_NAME(kinc_pipeline_set_tesseval_shader)(vbyte *pipeline, vbyte *shader) {
 	kinc_g4_pipeline_t *pipe = (kinc_g4_pipeline_t *)pipeline;
 	kinc_g4_shader_t *sh = (kinc_g4_shader_t *)shader;
 	pipe->tessellation_evaluation_shader = sh;
 }
 
-void hl_kinc_pipeline_compile(vbyte *pipeline, vbyte *structure0, vbyte *structure1, vbyte *structure2, vbyte *structure3) {
+HL_PRIM void HL_NAME(kinc_pipeline_compile)(vbyte *pipeline, vbyte *structure0, vbyte *structure1, vbyte *structure2, vbyte *structure3) {
 	kinc_g4_pipeline_t *pipe = (kinc_g4_pipeline_t *)pipeline;
 	pipe->input_layout[0] = (kinc_g4_vertex_structure_t *)structure0;
 	pipe->input_layout[1] = (kinc_g4_vertex_structure_t *)structure1;
@@ -184,7 +184,7 @@ void hl_kinc_pipeline_compile(vbyte *pipeline, vbyte *structure0, vbyte *structu
 	kinc_g4_pipeline_compile(pipe);
 }
 
-void hl_kinc_pipeline_set_states(vbyte *pipeline, int cullMode, int depthMode, int stencilFrontMode, int stencilFrontBothPass, int stencilFrontDepthFail,
+HL_PRIM void HL_NAME(kinc_pipeline_set_states)(vbyte *pipeline, int cullMode, int depthMode, int stencilFrontMode, int stencilFrontBothPass, int stencilFrontDepthFail,
                                  int stencilFrontFail, int stencilBackMode, int stencilBackBothPass, int stencilBackDepthFail, int stencilBackFail,
                                  int blendSource, int blendDestination, int alphaBlendSource, int alphaBlendDestination, bool depthWrite,
                                  int stencilReferenceValue, int stencilReadMask, int stencilWriteMask, bool colorWriteMaskRed, bool colorWriteMaskGreen,
@@ -248,21 +248,44 @@ void hl_kinc_pipeline_set_states(vbyte *pipeline, int cullMode, int depthMode, i
 	pipe->conservative_rasterization = conservativeRasterization;
 }
 
-void hl_kinc_pipeline_set(vbyte *pipeline) {
+HL_PRIM void HL_NAME(kinc_pipeline_set)(vbyte *pipeline) {
 	kinc_g4_pipeline_t *pipe = (kinc_g4_pipeline_t *)pipeline;
 	kinc_g4_set_pipeline(pipe);
 }
 
-vbyte *hl_kinc_pipeline_get_constantlocation(vbyte *pipeline, vbyte *name) {
+HL_PRIM vbyte *HL_NAME(kinc_pipeline_get_constantlocation)(vbyte *pipeline, vbyte *name) {
 	kinc_g4_pipeline_t *pipe = (kinc_g4_pipeline_t *)pipeline;
 	kinc_g4_constant_location_t *location = (kinc_g4_constant_location_t *)malloc(sizeof(kinc_g4_constant_location_t));
 	*location = kinc_g4_pipeline_get_constant_location(pipe, (char *)name);
 	return (vbyte *)location;
 }
 
-vbyte *hl_kinc_pipeline_get_textureunit(vbyte *pipeline, vbyte *name) {
+HL_PRIM vbyte *HL_NAME(kinc_pipeline_get_textureunit)(vbyte *pipeline, vbyte *name) {
 	kinc_g4_pipeline_t *pipe = (kinc_g4_pipeline_t *)pipeline;
 	kinc_g4_texture_unit_t *unit = (kinc_g4_texture_unit_t *)malloc(sizeof(kinc_g4_texture_unit_t));
 	*unit = kinc_g4_pipeline_get_texture_unit(pipe, (char *)name);
 	return (vbyte *)unit;
 }
+
+DEFINE_PRIM(_BYTES, kinc_create_vertexshader, _BYTES _I32);
+DEFINE_PRIM(_BYTES, kinc_create_fragmentshader, _BYTES _I32);
+DEFINE_PRIM(_BYTES, kinc_create_geometryshader, _BYTES _I32);
+DEFINE_PRIM(_BYTES, kinc_create_tesscontrolshader, _BYTES _I32);
+DEFINE_PRIM(_BYTES, kinc_create_tessevalshader, _BYTES _I32);
+DEFINE_PRIM(_BYTES, kinc_vertexshader_from_source, _BYTES);
+DEFINE_PRIM(_BYTES, kinc_fragmentshader_from_source, _BYTES);
+DEFINE_PRIM(_BYTES, kinc_geometryshader_from_source, _BYTES);
+DEFINE_PRIM(_BYTES, kinc_tesscontrolshader_from_source, _BYTES);
+DEFINE_PRIM(_BYTES, kinc_tessevalshader_from_source, _BYTES);
+DEFINE_PRIM(_BYTES, kinc_create_pipeline, _NO_ARG);
+DEFINE_PRIM(_VOID, kinc_delete_pipeline, _BYTES);
+DEFINE_PRIM(_VOID, kinc_pipeline_set_vertex_shader, _BYTES _BYTES);
+DEFINE_PRIM(_VOID, kinc_pipeline_set_fragment_shader, _BYTES _BYTES);
+DEFINE_PRIM(_VOID, kinc_pipeline_set_geometry_shader, _BYTES _BYTES);
+DEFINE_PRIM(_VOID, kinc_pipeline_set_tesscontrol_shader, _BYTES _BYTES);
+DEFINE_PRIM(_VOID, kinc_pipeline_set_tesseval_shader, _BYTES _BYTES);
+DEFINE_PRIM(_VOID, kinc_pipeline_compile, _BYTES _BYTES _BYTES _BYTES _BYTES);
+DEFINE_PRIM(_VOID, kinc_pipeline_set_states, _BYTES _I32 _I32 _I32 _I32 _I32 _I32 _I32 _I32 _I32 _I32 _I32 _I32 _I32 _I32 _BOOL _I32 _I32 _I32 _BOOL _BOOL _BOOL _BOOL _I32 _I32 _I32 _I32 _I32 _I32 _I32 _I32 _I32 _I32 _I32 _BOOL);
+DEFINE_PRIM(_VOID, kinc_pipeline_set, _BYTES);
+DEFINE_PRIM(_BYTES, kinc_pipeline_get_constantlocation, _BYTES _BYTES);
+DEFINE_PRIM(_BYTES, kinc_pipeline_get_textureunit, _BYTES _BYTES);

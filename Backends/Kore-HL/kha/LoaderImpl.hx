@@ -64,11 +64,11 @@ class LoaderImpl {
 		return [StringHelper.fromBytes(kinc_video_format())];
 	}
 
-	@:hlNative("std", "kinc_file_contents") static function kinc_file_contents(name: hl.Bytes, size: hl.Ref<Int>): Pointer {
+	@:hlNative("kha", "kinc_file_contents") static function kinc_file_contents(name: hl.Bytes, size: hl.Ref<Int>): Pointer {
 		return null;
 	}
 
-	@:hlNative("std", "kinc_video_format") static function kinc_video_format(): Pointer {
+	@:hlNative("kha", "kinc_video_format") static function kinc_video_format(): Pointer {
 		return null;
 	}
 }

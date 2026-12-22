@@ -13,9 +13,9 @@ abstract ByteBuffer(Pointer) from Pointer to Pointer {
 		kinc_bytebuffer_free(this);
 	}
 
-	@:hlNative("std", "kinc_bytebuffer_alloc") static function kinc_bytebuffer_alloc(elements: Int): Pointer {
+	@:hlNative("kha", "kinc_bytebuffer_alloc") static function kinc_bytebuffer_alloc(elements: Int): Pointer {
 		return null;
 	}
 
-	@:hlNative("std", "kinc_bytebuffer_free") static function kinc_bytebuffer_free(bytearray: Pointer) {}
+	@:hlNative("kha", "kinc_bytebuffer_free") static function kinc_bytebuffer_free(bytearray: Pointer) {}
 }

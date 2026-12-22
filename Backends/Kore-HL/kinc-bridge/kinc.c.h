@@ -7,7 +7,7 @@
 
 #include <hl.h>
 
-void frame();
+static void (*frameCallback)(void);
 
 static bool visible = true;
 static bool paused = false;
@@ -30,7 +30,7 @@ static void update(void *data) {
 	for (int windowIndex = 0; windowIndex < windowCount; ++windowIndex) {
 		if (visible) {
 			kinc_g4_begin(windowIndex);
-			frame();
+			frameCallback();
 			kinc_g4_end(windowIndex);
 		}
 	}
@@ -70,7 +70,7 @@ static void mix(kinc_a2_buffer_t *buffer, uint32_t samples, void *userdata) {
 #endif
 }
 
-void hl_init_kore(vbyte *title, int width, int height, int samplesPerPixel, bool vSync, int windowMode, int windowFeatures) {
+HL_PRIM void HL_NAME(init_kore)(vbyte *title, int width, int height, int samplesPerPixel, bool vSync, int windowMode, int windowFeatures) {
 	kinc_log(KINC_LOG_LEVEL_INFO, "Starting KincHL");
 
 	kinc_window_options_t win;
@@ -91,7 +91,7 @@ void hl_init_kore(vbyte *title, int width, int height, int samplesPerPixel, bool
 	kinc_set_update_callback(update, NULL);
 }
 
-void hl_kinc_init_audio(vclosure *callCallback, vclosure *readSample, int *outSamplesPerSecond) {
+HL_PRIM void HL_NAME(kinc_init_audio)(vclosure *callCallback, vclosure *readSample, int *outSamplesPerSecond) {
 	audioCallCallback = *((FN_AUDIO_CALL_CALLBACK *)(&callCallback->fun));
 	audioReadSample = *((FN_AUDIO_READ_SAMPLE *)(&readSample->fun));
 	kinc_a2_init();
@@ -99,11 +99,12 @@ void hl_kinc_init_audio(vclosure *callCallback, vclosure *readSample, int *outSa
 	*outSamplesPerSecond = kinc_a2_samples_per_second();
 }
 
-void hl_run_kore(void) {
+HL_PRIM void HL_NAME(run_kore)(vclosure *frame) {
+	frameCallback = *((void (**)(void))(&frame->fun));
 	kinc_start();
 }
 
-vbyte *hl_kinc_file_contents(vbyte *name, int *size) {
+HL_PRIM vbyte *HL_NAME(kinc_file_contents)(vbyte *name, int *size) {
 	int len;
 	int p = 0;
 	vbyte *content;
@@ -127,3 +128,8 @@ vbyte *hl_kinc_file_contents(vbyte *name, int *size) {
 	hl_blocking(false);
 	return content;
 }
+
+DEFINE_PRIM(_VOID, init_kore, _BYTES _I32 _I32 _I32 _BOOL _I32 _I32);
+DEFINE_PRIM(_VOID, kinc_init_audio, _FUN(_VOID, _I32) _FUN(_F32, _NO_ARG) _REF(_I32));
+DEFINE_PRIM(_VOID, run_kore, _FUN(_VOID, _NO_ARG));
+DEFINE_PRIM(_BYTES, kinc_file_contents, _BYTES _REF(_I32));

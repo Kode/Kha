@@ -12,55 +12,55 @@
 
 #include <hl.h>
 
-void hl_kinc_log(vbyte *v) {
+HL_PRIM void HL_NAME(kinc_log)(vbyte *v) {
 	kinc_log(KINC_LOG_LEVEL_INFO, (char *)v);
 }
 
-double hl_kinc_get_time(void) {
+HL_PRIM double HL_NAME(kinc_get_time)(void) {
 	return kinc_time();
 }
 
-int hl_kinc_get_window_width(int window) {
+HL_PRIM int HL_NAME(kinc_get_window_width)(int window) {
 	return kinc_window_width(window);
 }
 
-int hl_kinc_get_window_height(int window) {
+HL_PRIM int HL_NAME(kinc_get_window_height)(int window) {
 	return kinc_window_height(window);
 }
 
-vbyte *hl_kinc_get_system_id(void) {
+HL_PRIM vbyte *HL_NAME(kinc_get_system_id)(void) {
 	return (vbyte *)kinc_system_id();
 }
 
-void hl_kinc_vibrate(int ms) {
+HL_PRIM void HL_NAME(kinc_vibrate)(int ms) {
 	kinc_vibrate(ms);
 }
 
-vbyte *hl_kinc_get_language(void) {
+HL_PRIM vbyte *HL_NAME(kinc_get_language)(void) {
 	return (vbyte *)kinc_language();
 }
 
-void hl_kinc_request_shutdown(void) {
+HL_PRIM void HL_NAME(kinc_request_shutdown)(void) {
 	kinc_stop();
 }
 
-void hl_kinc_mouse_lock(int windowId) {
+HL_PRIM void HL_NAME(kinc_mouse_lock)(int windowId) {
 	kinc_mouse_lock(windowId);
 }
 
-void hl_kinc_mouse_unlock(void) {
+HL_PRIM void HL_NAME(kinc_mouse_unlock)(void) {
 	kinc_mouse_unlock();
 }
 
-bool hl_kinc_can_lock_mouse(void) {
+HL_PRIM bool HL_NAME(kinc_can_lock_mouse)(void) {
 	return kinc_mouse_can_lock();
 }
 
-bool hl_kinc_is_mouse_locked(void) {
+HL_PRIM bool HL_NAME(kinc_is_mouse_locked)(void) {
 	return kinc_mouse_is_locked();
 }
 
-void hl_kinc_show_mouse(bool show) {
+HL_PRIM void HL_NAME(kinc_show_mouse)(bool show) {
 	if (show) {
 		kinc_mouse_show();
 	}
@@ -69,39 +69,39 @@ void hl_kinc_show_mouse(bool show) {
 	}
 }
 
-bool hl_kinc_system_is_fullscreen(void) {
+HL_PRIM bool HL_NAME(kinc_system_is_fullscreen)(void) {
 	return false; // kinc_is_fullscreen();
 }
 
-void hl_kinc_system_request_fullscreen(void) {
+HL_PRIM void HL_NAME(kinc_system_request_fullscreen)(void) {
 	// kinc_change_resolution(display_width(), display_height(), true);
 }
 
-void hl_kinc_system_exit_fullscreen(int previousWidth, int previousHeight) {
+HL_PRIM void HL_NAME(kinc_system_exit_fullscreen)(int previousWidth, int previousHeight) {
 	// kinc_change_resolution(previousWidth, previousHeight, false);
 }
 
-void hl_kinc_system_change_resolution(int width, int height) {
+HL_PRIM void HL_NAME(kinc_system_change_resolution)(int width, int height) {
 	// kinc_change_resolution(width, height, false);
 }
 
-void hl_kinc_system_set_keepscreenon(bool on) {
+HL_PRIM void HL_NAME(kinc_system_set_keepscreenon)(bool on) {
 	kinc_set_keep_screen_on(on);
 }
 
-void hl_kinc_system_load_url(vbyte *url) {
+HL_PRIM void HL_NAME(kinc_system_load_url)(vbyte *url) {
 	kinc_load_url((char *)url);
 }
 
-vbyte *hl_kinc_get_gamepad_id(int index) {
+HL_PRIM vbyte *HL_NAME(kinc_get_gamepad_id)(int index) {
 	return (vbyte *)kinc_gamepad_product_name(index);
 }
 
-vbyte *hl_kinc_get_gamepad_vendor(int index) {
+HL_PRIM vbyte *HL_NAME(kinc_get_gamepad_vendor)(int index) {
 	return (vbyte *)kinc_gamepad_vendor(index);
 }
 
-bool hl_kinc_gamepad_connected(int index) {
+HL_PRIM bool HL_NAME(kinc_gamepad_connected)(int index) {
 	return kinc_gamepad_connected(index);
 }
 
@@ -109,7 +109,7 @@ typedef void (*FN_KEY_DOWN)(int, void *);
 typedef void (*FN_KEY_UP)(int, void *);
 typedef void (*FN_KEY_PRESS)(unsigned int, void *);
 
-void hl_kinc_register_keyboard(vclosure *keyDown, vclosure *keyUp, vclosure *keyPress) {
+HL_PRIM void HL_NAME(kinc_register_keyboard)(vclosure *keyDown, vclosure *keyUp, vclosure *keyPress) {
 	kinc_keyboard_set_key_down_callback(*((FN_KEY_DOWN *)(&keyDown->fun)), NULL);
 	kinc_keyboard_set_key_up_callback(*((FN_KEY_UP *)(&keyUp->fun)), NULL);
 	kinc_keyboard_set_key_press_callback(*((FN_KEY_PRESS *)(&keyPress->fun)), NULL);
@@ -120,7 +120,7 @@ typedef void (*FN_MOUSE_UP)(int, int, int, int, void *);
 typedef void (*FN_MOUSE_MOVE)(int, int, int, int, int, void *);
 typedef void (*FN_MOUSE_WHEEL)(int, int, void *);
 
-void hl_kinc_register_mouse(vclosure *mouseDown, vclosure *mouseUp, vclosure *mouseMove, vclosure *mouseWheel) {
+HL_PRIM void HL_NAME(kinc_register_mouse)(vclosure *mouseDown, vclosure *mouseUp, vclosure *mouseMove, vclosure *mouseWheel) {
 	kinc_mouse_set_press_callback(*((FN_MOUSE_DOWN *)(&mouseDown->fun)), NULL);
 	kinc_mouse_set_release_callback(*((FN_MOUSE_UP *)(&mouseUp->fun)), NULL);
 	kinc_mouse_set_move_callback(*((FN_MOUSE_MOVE *)(&mouseMove->fun)), NULL);
@@ -131,7 +131,7 @@ typedef void (*FN_PEN_DOWN)(int, int, int, float);
 typedef void (*FN_PEN_UP)(int, int, int, float);
 typedef void (*FN_PEN_MOVE)(int, int, int, float);
 
-void hl_kinc_register_pen(vclosure *penDown, vclosure *penUp, vclosure *penMove) {
+HL_PRIM void HL_NAME(kinc_register_pen)(vclosure *penDown, vclosure *penUp, vclosure *penMove) {
 	kinc_pen_set_press_callback(*((FN_PEN_DOWN *)(&penDown->fun)));
 	kinc_pen_set_release_callback(*((FN_PEN_UP *)(&penUp->fun)));
 	kinc_pen_set_move_callback(*((FN_PEN_MOVE *)(&penMove->fun)));
@@ -140,7 +140,7 @@ void hl_kinc_register_pen(vclosure *penDown, vclosure *penUp, vclosure *penMove)
 typedef void (*FN_GAMEPAD_AXIS)(int, int, float, void *);
 typedef void (*FN_GAMEPAD_BUTTON)(int, int, float, void *);
 
-void hl_kinc_register_gamepad(vclosure *gamepadAxis, vclosure *gamepadButton) {
+HL_PRIM void HL_NAME(kinc_register_gamepad)(vclosure *gamepadAxis, vclosure *gamepadButton) {
 	kinc_gamepad_set_axis_callback(*((FN_GAMEPAD_AXIS *)(&gamepadAxis->fun)), NULL);
 	kinc_gamepad_set_button_callback(*((FN_GAMEPAD_BUTTON *)(&gamepadButton->fun)), NULL);
 }
@@ -149,7 +149,7 @@ typedef void (*FN_TOUCH_START)(int, int, int);
 typedef void (*FN_TOUCH_END)(int, int, int);
 typedef void (*FN_TOUCH_MOVE)(int, int, int);
 
-void hl_kinc_register_surface(vclosure *touchStart, vclosure *touchEnd, vclosure *touchMove) {
+HL_PRIM void HL_NAME(kinc_register_surface)(vclosure *touchStart, vclosure *touchEnd, vclosure *touchMove) {
 	kinc_surface_set_touch_start_callback(*((FN_TOUCH_START *)(&touchStart->fun)));
 	kinc_surface_set_touch_end_callback(*((FN_TOUCH_END *)(&touchEnd->fun)));
 	kinc_surface_set_move_callback(*((FN_TOUCH_MOVE *)(&touchMove->fun)));
@@ -158,7 +158,7 @@ void hl_kinc_register_surface(vclosure *touchStart, vclosure *touchEnd, vclosure
 typedef void (*FN_SENSOR_ACCELEROMETER)(float, float, float);
 typedef void (*FN_SENSOR_GYROSCOPE)(float, float, float);
 
-void hl_kinc_register_sensor(vclosure *accelerometerChanged, vclosure *gyroscopeChanged) {
+HL_PRIM void HL_NAME(kinc_register_sensor)(vclosure *accelerometerChanged, vclosure *gyroscopeChanged) {
 	kinc_acceleration_set_callback(*((FN_SENSOR_ACCELEROMETER *)(&accelerometerChanged->fun)));
 	kinc_rotation_set_callback(*((FN_SENSOR_GYROSCOPE *)(&gyroscopeChanged->fun)));
 }
@@ -170,7 +170,7 @@ typedef void (*FN_CB_PAUSE)(void *);
 typedef void (*FN_CB_BACKGROUND)(void *);
 typedef void (*FN_CB_SHUTDOWN)(void *);
 
-void hl_kinc_register_callbacks(vclosure *foreground, vclosure *resume, vclosure *pause, vclosure *background, vclosure *shutdown) {
+HL_PRIM void HL_NAME(kinc_register_callbacks)(vclosure *foreground, vclosure *resume, vclosure *pause, vclosure *background, vclosure *shutdown) {
 	// kinc_set_orientation_callback(orientation);
 	kinc_set_foreground_callback(*((FN_CB_FOREGROUND *)(&foreground->fun)), NULL);
 	kinc_set_resume_callback(*((FN_CB_RESUME *)(&resume->fun)), NULL);
@@ -181,7 +181,7 @@ void hl_kinc_register_callbacks(vclosure *foreground, vclosure *resume, vclosure
 
 typedef void (*FN_CB_DROPFILES)(wchar_t *);
 
-void hl_kinc_register_dropfiles(vclosure *dropFiles) {
+HL_PRIM void HL_NAME(kinc_register_dropfiles)(vclosure *dropFiles) {
 	// todo: string convert
 	// kinc_set_drop_files_callback(*((FN_CB_DROPFILES*)(&dropFiles->fun)));
 }
@@ -190,12 +190,45 @@ typedef char *(*FN_CB_COPY)(void *);
 typedef char *(*FN_CB_CUT)(void *);
 typedef void (*FN_CB_PASTE)(char *, void *);
 
-void hl_kinc_register_copycutpaste(vclosure *copy, vclosure *cut, vclosure *paste) {
+HL_PRIM void HL_NAME(kinc_register_copycutpaste)(vclosure *copy, vclosure *cut, vclosure *paste) {
 	kinc_set_copy_callback(*((FN_CB_COPY *)(&copy->fun)), NULL);
 	kinc_set_cut_callback(*((FN_CB_CUT *)(&cut->fun)), NULL);
 	kinc_set_paste_callback(*((FN_CB_PASTE *)(&paste->fun)), NULL);
 }
 
-const char *hl_kinc_video_format(void) {
+HL_PRIM const char *HL_NAME(kinc_video_format)(void) {
 	return kinc_video_formats()[0];
 }
+
+DEFINE_PRIM(_VOID, kinc_log, _BYTES);
+DEFINE_PRIM(_F64, kinc_get_time, _NO_ARG);
+DEFINE_PRIM(_I32, kinc_get_window_width, _I32);
+DEFINE_PRIM(_I32, kinc_get_window_height, _I32);
+DEFINE_PRIM(_BYTES, kinc_get_system_id, _NO_ARG);
+DEFINE_PRIM(_VOID, kinc_vibrate, _I32);
+DEFINE_PRIM(_BYTES, kinc_get_language, _NO_ARG);
+DEFINE_PRIM(_VOID, kinc_request_shutdown, _NO_ARG);
+DEFINE_PRIM(_VOID, kinc_mouse_lock, _I32);
+DEFINE_PRIM(_VOID, kinc_mouse_unlock, _I32);
+DEFINE_PRIM(_BOOL, kinc_can_lock_mouse, _I32);
+DEFINE_PRIM(_BOOL, kinc_is_mouse_locked, _I32);
+DEFINE_PRIM(_VOID, kinc_show_mouse, _BOOL);
+DEFINE_PRIM(_BOOL, kinc_system_is_fullscreen, _NO_ARG);
+DEFINE_PRIM(_VOID, kinc_system_request_fullscreen, _NO_ARG);
+DEFINE_PRIM(_VOID, kinc_system_exit_fullscreen, _I32 _I32);
+DEFINE_PRIM(_VOID, kinc_system_change_resolution, _I32 _I32);
+DEFINE_PRIM(_VOID, kinc_system_set_keepscreenon, _BOOL);
+DEFINE_PRIM(_VOID, kinc_system_load_url, _BYTES);
+DEFINE_PRIM(_BYTES, kinc_get_gamepad_id, _I32);
+DEFINE_PRIM(_BYTES, kinc_get_gamepad_vendor, _I32);
+DEFINE_PRIM(_BOOL, kinc_gamepad_connected, _I32);
+DEFINE_PRIM(_VOID, kinc_register_keyboard, _FUN(_VOID, _I32) _FUN(_VOID, _I32) _FUN(_VOID, _I32));
+DEFINE_PRIM(_VOID, kinc_register_mouse, _FUN(_VOID, _I32 _I32 _I32 _I32) _FUN(_VOID, _I32 _I32 _I32 _I32) _FUN(_VOID, _I32 _I32 _I32 _I32 _I32) _FUN(_VOID, _I32 _I32));
+DEFINE_PRIM(_VOID, kinc_register_pen, _FUN(_VOID, _I32 _I32 _I32 _F64) _FUN(_VOID, _I32 _I32 _I32 _F64) _FUN(_VOID, _I32 _I32 _I32 _F64));
+DEFINE_PRIM(_VOID, kinc_register_gamepad, _FUN(_VOID, _I32 _I32 _F32) _FUN(_VOID, _I32 _I32 _F32));
+DEFINE_PRIM(_VOID, kinc_register_surface, _FUN(_VOID, _I32 _I32 _I32) _FUN(_VOID, _I32 _I32 _I32) _FUN(_VOID, _I32 _I32 _I32));
+DEFINE_PRIM(_VOID, kinc_register_sensor, _FUN(_VOID, _F64 _F64 _F64) _FUN(_VOID, _F64 _F64 _F64));
+DEFINE_PRIM(_VOID, kinc_register_callbacks, _FUN(_VOID, _NO_ARG) _FUN(_VOID, _NO_ARG) _FUN(_VOID, _NO_ARG) _FUN(_VOID, _NO_ARG) _FUN(_VOID, _NO_ARG));
+DEFINE_PRIM(_VOID, kinc_register_dropfiles, _FUN(_VOID, _STRING));
+DEFINE_PRIM(_VOID, kinc_register_copycutpaste, _FUN(_BYTES, _NO_ARG) _FUN(_BYTES, _NO_ARG) _FUN(_VOID, _BYTES));
+DEFINE_PRIM(_BYTES, kinc_video_format, _NO_ARG);

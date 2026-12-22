@@ -35,7 +35,7 @@ class Sound extends kha.Sound {
 		}
 	}
 
-	@:hlNative("std", "kinc_sound_init_wav") static function kinc_sound_init_wav(filename: hl.Bytes, outSize: Pointer, outSampleRate: hl.Ref<Int>,
+	@:hlNative("kha", "kinc_sound_init_wav") static function kinc_sound_init_wav(filename: hl.Bytes, outSize: Pointer, outSampleRate: hl.Ref<Int>,
 			outLength: hl.Ref<Float>): Pointer {
 		return null;
 	}

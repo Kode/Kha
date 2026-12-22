@@ -24,11 +24,11 @@ class KoreStorageFile extends StorageFile {
 		}
 	}
 
-	@:hlNative("std", "kinc_file_read") static function hl_kinc_file_read(name: hl.Bytes, size: hl.Ref<Int>): Pointer {
+	@:hlNative("kha", "kinc_file_read") static function hl_kinc_file_read(name: hl.Bytes, size: hl.Ref<Int>): Pointer {
 		return null;
 	}
 
-	@:hlNative("std", "kinc_file_write") static function hl_kinc_file_write(name: hl.Bytes, data: Pointer, size: Int): Void {}
+	@:hlNative("kha", "kinc_file_write") static function hl_kinc_file_write(name: hl.Bytes, data: Pointer, size: Int): Void {}
 }
 
 class Storage {

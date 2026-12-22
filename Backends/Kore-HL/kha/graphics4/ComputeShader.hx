@@ -21,17 +21,17 @@ class ComputeShader {
 		return new kha.korehl.graphics4.TextureUnit(kinc_compute_get_textureunit(_shader, StringHelper.convert(name)));
 	}
 
-	@:hlNative("std", "kinc_g4_compute_create_shader") static function kinc_compute_create_shader(data: hl.Bytes, length: Int): Pointer {
+	@:hlNative("kha", "kinc_g4_compute_create_shader") static function kinc_compute_create_shader(data: hl.Bytes, length: Int): Pointer {
 		return null;
 	}
 
-	@:hlNative("std", "kinc_g4_compute_delete_shader") static function kinc_compute_delete_shader(shader: Pointer): Void {}
+	@:hlNative("kha", "kinc_g4_compute_delete_shader") static function kinc_compute_delete_shader(shader: Pointer): Void {}
 
-	@:hlNative("std", "kinc_g4_compute_get_constantlocation") static function kinc_compute_get_constantlocation(shader: Pointer, name: hl.Bytes): Pointer {
+	@:hlNative("kha", "kinc_g4_compute_get_constantlocation") static function kinc_compute_get_constantlocation(shader: Pointer, name: hl.Bytes): Pointer {
 		return null;
 	}
 
-	@:hlNative("std", "kinc_g4_compute_get_textureunit") static function kinc_compute_get_textureunit(shader: Pointer, name: hl.Bytes): Pointer {
+	@:hlNative("kha", "kinc_g4_compute_get_textureunit") static function kinc_compute_get_textureunit(shader: Pointer, name: hl.Bytes): Pointer {
 		return null;
 	}
 }

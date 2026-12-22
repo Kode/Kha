@@ -1,3 +1,4 @@
+#define HL_NAME(n) kha_##n
 #include "arrays.c.h"
 #include "compute.c.h"
 #include "cubemap.c.h"

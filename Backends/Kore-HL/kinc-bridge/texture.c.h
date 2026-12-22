@@ -59,7 +59,7 @@ static int sizeOf(kinc_image_format_t format) {
 	return 0;
 }
 
-vbyte *hl_kinc_texture_create(int width, int height, int format, bool readable) {
+HL_PRIM vbyte *HL_NAME(kinc_texture_create)(int width, int height, int format, bool readable) {
 	tex_and_data_t *texture = (tex_and_data_t *)malloc(sizeof(tex_and_data_t));
 	kinc_image_format_t f = convertImageFormat(format);
 	kinc_g4_texture_init(&texture->texture, width, height, f);
@@ -74,7 +74,7 @@ vbyte *hl_kinc_texture_create(int width, int height, int format, bool readable) 
 	return (vbyte *)texture;
 }
 
-vbyte *hl_kinc_texture_create_from_file(vbyte *filename, bool readable) {
+HL_PRIM vbyte *HL_NAME(kinc_texture_create_from_file)(vbyte *filename, bool readable) {
 	size_t size = kinc_image_size_from_file((char *)filename);
 	if (size > 0) {
 		tex_and_data_t *texture = (tex_and_data_t *)malloc(sizeof(tex_and_data_t));
@@ -99,7 +99,7 @@ vbyte *hl_kinc_texture_create_from_file(vbyte *filename, bool readable) {
 	return NULL;
 }
 
-vbyte *hl_kinc_texture_create3d(int width, int height, int depth, int format, bool readable) {
+HL_PRIM vbyte *HL_NAME(kinc_texture_create3d)(int width, int height, int depth, int format, bool readable) {
 	tex_and_data_t *texture = (tex_and_data_t *)malloc(sizeof(tex_and_data_t));
 	kinc_image_format_t f = convertImageFormat(format);
 	kinc_g4_texture_init(&texture->texture, width, height, f);
@@ -114,12 +114,12 @@ vbyte *hl_kinc_texture_create3d(int width, int height, int depth, int format, bo
 	return (vbyte *)texture;
 }
 
-vbyte *hl_kinc_video_get_current_image(vbyte *video) {
+HL_PRIM vbyte *HL_NAME(kinc_video_get_current_image)(vbyte *video) {
 	kinc_video_t *v = (kinc_video_t *)video;
 	return (vbyte *)kinc_video_current_image(v);
 }
 
-vbyte *hl_kinc_texture_from_bytes(vbyte *bytes, int width, int height, int format, bool readable) {
+HL_PRIM vbyte *HL_NAME(kinc_texture_from_bytes)(vbyte *bytes, int width, int height, int format, bool readable) {
 	kinc_image_format_t f = convertImageFormat(format);
 
 	kinc_image_t image;
@@ -144,7 +144,7 @@ vbyte *hl_kinc_texture_from_bytes(vbyte *bytes, int width, int height, int forma
 	return (vbyte *)texture;
 }
 
-vbyte *hl_kinc_texture_from_bytes3d(vbyte *bytes, int width, int height, int depth, int format, bool readable) {
+HL_PRIM vbyte *HL_NAME(kinc_texture_from_bytes3d)(vbyte *bytes, int width, int height, int depth, int format, bool readable) {
 	kinc_image_format_t f = convertImageFormat(format);
 
 	kinc_image_t image;
@@ -169,7 +169,7 @@ vbyte *hl_kinc_texture_from_bytes3d(vbyte *bytes, int width, int height, int dep
 	return (vbyte *)texture;
 }
 
-vbyte *hl_kinc_texture_from_encoded_bytes(vbyte *bytes, int length, vbyte *format, bool readable) {
+HL_PRIM vbyte *HL_NAME(kinc_texture_from_encoded_bytes)(vbyte *bytes, int length, vbyte *format, bool readable) {
 	tex_and_data_t *texture = (tex_and_data_t *)malloc(sizeof(tex_and_data_t));
 
 	size_t size = kinc_image_size_from_encoded_bytes(bytes, length, (char *)format);
@@ -192,42 +192,42 @@ vbyte *hl_kinc_texture_from_encoded_bytes(vbyte *bytes, int length, vbyte *forma
 	return (vbyte *)texture;
 }
 
-bool hl_kinc_non_pow2_textures_supported(void) {
+HL_PRIM bool HL_NAME(kinc_non_pow2_textures_supported)(void) {
 	return kinc_g4_supports_non_pow2_textures();
 }
 
-int hl_kinc_texture_get_width(vbyte *texture) {
+HL_PRIM int HL_NAME(kinc_texture_get_width)(vbyte *texture) {
 	tex_and_data_t *tex = (tex_and_data_t *)texture;
 	return tex->width;
 }
 
-int hl_kinc_texture_get_height(vbyte *texture) {
+HL_PRIM int HL_NAME(kinc_texture_get_height)(vbyte *texture) {
 	tex_and_data_t *tex = (tex_and_data_t *)texture;
 	return tex->height;
 }
 
-int hl_kinc_texture_get_real_width(vbyte *texture) {
+HL_PRIM int HL_NAME(kinc_texture_get_real_width)(vbyte *texture) {
 	kinc_g4_texture_t *tex = (kinc_g4_texture_t *)texture;
 	return tex->tex_width;
 }
 
-int hl_kinc_texture_get_real_height(vbyte *texture) {
+HL_PRIM int HL_NAME(kinc_texture_get_real_height)(vbyte *texture) {
 	kinc_g4_texture_t *tex = (kinc_g4_texture_t *)texture;
 	return tex->tex_height;
 }
 
-int hl_kinc_texture_get_stride(vbyte *texture) {
+HL_PRIM int HL_NAME(kinc_texture_get_stride)(vbyte *texture) {
 	kinc_g4_texture_t *tex = (kinc_g4_texture_t *)texture;
 	return kinc_g4_texture_stride(tex);
 }
 
-int hl_kinc_texture_at(vbyte *texture, int x, int y) {
+HL_PRIM int HL_NAME(kinc_texture_at)(vbyte *texture, int x, int y) {
 	tex_and_data_t *tex = (tex_and_data_t *)texture;
 	assert(tex->data != NULL);
 	return *(int *)&((uint8_t *)tex->data)[tex->width * sizeOf(tex->texture.format) * y + x * sizeOf(tex->texture.format)];
 }
 
-void hl_kinc_texture_unload(vbyte *texture) {
+HL_PRIM void HL_NAME(kinc_texture_unload)(vbyte *texture) {
 	tex_and_data_t *tex = (tex_and_data_t *)texture;
 	if (tex->data != NULL) {
 		free(tex->data);
@@ -237,39 +237,39 @@ void hl_kinc_texture_unload(vbyte *texture) {
 	free(tex);
 }
 
-void hl_kinc_render_target_unload(vbyte *renderTarget) {
+HL_PRIM void HL_NAME(kinc_render_target_unload)(vbyte *renderTarget) {
 	kinc_g4_render_target_t *rt = (kinc_g4_render_target_t *)renderTarget;
 	kinc_g4_render_target_destroy(rt);
 	free(rt);
 }
 
-vbyte *hl_kinc_render_target_create(int width, int height, int depthBufferBits, int format, int stencilBufferBits) {
+HL_PRIM vbyte *HL_NAME(kinc_render_target_create)(int width, int height, int depthBufferBits, int format, int stencilBufferBits) {
 	kinc_g4_render_target_t *rt = (kinc_g4_render_target_t *)malloc(sizeof(kinc_g4_render_target_t));
 	kinc_g4_render_target_init(rt, width, height, (kinc_g4_render_target_format_t)format, depthBufferBits, stencilBufferBits);
 	return (vbyte *)rt;
 }
 
-int hl_kinc_render_target_get_width(vbyte *renderTarget) {
+HL_PRIM int HL_NAME(kinc_render_target_get_width)(vbyte *renderTarget) {
 	kinc_g4_render_target_t *rt = (kinc_g4_render_target_t *)renderTarget;
 	return rt->width;
 }
 
-int hl_kinc_render_target_get_height(vbyte *renderTarget) {
+HL_PRIM int HL_NAME(kinc_render_target_get_height)(vbyte *renderTarget) {
 	kinc_g4_render_target_t *rt = (kinc_g4_render_target_t *)renderTarget;
 	return rt->height;
 }
 
-int hl_kinc_render_target_get_real_width(vbyte *renderTarget) {
+HL_PRIM int HL_NAME(kinc_render_target_get_real_width)(vbyte *renderTarget) {
 	kinc_g4_render_target_t *rt = (kinc_g4_render_target_t *)renderTarget;
 	return rt->texWidth;
 }
 
-int hl_kinc_render_target_get_real_height(vbyte *renderTarget) {
+HL_PRIM int HL_NAME(kinc_render_target_get_real_height)(vbyte *renderTarget) {
 	kinc_g4_render_target_t *rt = (kinc_g4_render_target_t *)renderTarget;
 	return rt->texHeight;
 }
 
-void hl_kinc_texture_unlock(vbyte *texture, vbyte *bytes) {
+HL_PRIM void HL_NAME(kinc_texture_unlock)(vbyte *texture, vbyte *bytes) {
 	kinc_g4_texture_t *tex = (kinc_g4_texture_t *)texture;
 	uint8_t *b = (uint8_t *)bytes;
 	uint8_t *btex = kinc_g4_texture_lock(tex);
@@ -297,22 +297,22 @@ void hl_kinc_texture_unlock(vbyte *texture, vbyte *bytes) {
 	kinc_g4_texture_unlock(tex);
 }
 
-void hl_kinc_render_target_get_pixels(vbyte *renderTarget, vbyte *pixels) {
+HL_PRIM void HL_NAME(kinc_render_target_get_pixels)(vbyte *renderTarget, vbyte *pixels) {
 	kinc_g4_render_target_t *rt = (kinc_g4_render_target_t *)renderTarget;
 	kinc_g4_render_target_get_pixels(rt, pixels);
 }
 
-void hl_kinc_generate_mipmaps_texture(vbyte *texture, int levels) {
+HL_PRIM void HL_NAME(kinc_generate_mipmaps_texture)(vbyte *texture, int levels) {
 	kinc_g4_texture_t *tex = (kinc_g4_texture_t *)texture;
 	kinc_g4_texture_generate_mipmaps(tex, levels);
 }
 
-void hl_kinc_generate_mipmaps_target(vbyte *renderTarget, int levels) {
+HL_PRIM void HL_NAME(kinc_generate_mipmaps_target)(vbyte *renderTarget, int levels) {
 	kinc_g4_render_target_t *rt = (kinc_g4_render_target_t *)renderTarget;
 	kinc_g4_render_target_generate_mipmaps(rt, levels);
 }
 
-void hl_kinc_set_mipmap_texture(vbyte *texture, vbyte *mipmap, int level) {
+HL_PRIM void HL_NAME(kinc_set_mipmap_texture)(vbyte *texture, vbyte *mipmap, int level) {
 	kinc_g4_texture_t *tex = (kinc_g4_texture_t *)texture;
 	tex_and_data_t *miptex = (tex_and_data_t *)mipmap;
 	assert(miptex->data != NULL);
@@ -322,13 +322,42 @@ void hl_kinc_set_mipmap_texture(vbyte *texture, vbyte *mipmap, int level) {
 	kinc_image_destroy(&mipimage);
 }
 
-void hl_kinc_render_target_set_depth_stencil_from(vbyte *renderTarget, vbyte *from) {
+HL_PRIM void HL_NAME(kinc_render_target_set_depth_stencil_from)(vbyte *renderTarget, vbyte *from) {
 	kinc_g4_render_target_t *rt = (kinc_g4_render_target_t *)renderTarget;
 	kinc_g4_render_target_t *rt2 = (kinc_g4_render_target_t *)from;
 	kinc_g4_render_target_set_depth_stencil_from(rt, rt2);
 }
 
-void hl_kinc_texture_clear(vbyte *texture, int x, int y, int z, int width, int height, int depth, int color) {
+HL_PRIM void HL_NAME(kinc_texture_clear)(vbyte *texture, int x, int y, int z, int width, int height, int depth, int color) {
 	kinc_g4_texture_t *tex = (kinc_g4_texture_t *)texture;
 	kinc_g4_texture_clear(tex, x, y, z, width, height, depth, color);
 }
+
+DEFINE_PRIM(_BYTES, kinc_texture_create, _I32 _I32 _I32 _BOOL);
+DEFINE_PRIM(_BYTES, kinc_texture_create_from_file, _BYTES _BOOL);
+DEFINE_PRIM(_BYTES, kinc_texture_create3d, _I32 _I32 _I32 _I32 _BOOL);
+DEFINE_PRIM(_BYTES, kinc_video_get_current_image, _BYTES);
+DEFINE_PRIM(_BYTES, kinc_texture_from_bytes, _BYTES _I32 _I32 _I32 _BOOL);
+DEFINE_PRIM(_BYTES, kinc_texture_from_bytes3d, _BYTES _I32 _I32 _I32 _I32 _BOOL);
+DEFINE_PRIM(_BYTES, kinc_texture_from_encoded_bytes, _BYTES _I32 _BYTES _BOOL);
+DEFINE_PRIM(_BOOL, kinc_non_pow2_textures_supported, _NO_ARG);
+DEFINE_PRIM(_I32, kinc_texture_get_width, _BYTES);
+DEFINE_PRIM(_I32, kinc_texture_get_height, _BYTES);
+DEFINE_PRIM(_I32, kinc_texture_get_real_width, _BYTES);
+DEFINE_PRIM(_I32, kinc_texture_get_real_height, _BYTES);
+DEFINE_PRIM(_I32, kinc_texture_get_stride, _BYTES);
+DEFINE_PRIM(_I32, kinc_texture_at, _BYTES _I32 _I32);
+DEFINE_PRIM(_VOID, kinc_texture_unload, _BYTES);
+DEFINE_PRIM(_VOID, kinc_render_target_unload, _BYTES);
+DEFINE_PRIM(_BYTES, kinc_render_target_create, _I32 _I32 _I32 _I32 _I32);
+DEFINE_PRIM(_I32, kinc_render_target_get_width, _BYTES);
+DEFINE_PRIM(_I32, kinc_render_target_get_height, _BYTES);
+DEFINE_PRIM(_I32, kinc_render_target_get_real_width, _BYTES);
+DEFINE_PRIM(_I32, kinc_render_target_get_real_height, _BYTES);
+DEFINE_PRIM(_VOID, kinc_texture_unlock, _BYTES _BYTES);
+DEFINE_PRIM(_VOID, kinc_render_target_get_pixels, _BYTES _BYTES);
+DEFINE_PRIM(_VOID, kinc_generate_mipmaps_texture, _BYTES _I32);
+DEFINE_PRIM(_VOID, kinc_generate_mipmaps_target, _BYTES _I32);
+DEFINE_PRIM(_VOID, kinc_set_mipmap_texture, _BYTES _BYTES _I32);
+DEFINE_PRIM(_I32, kinc_render_target_set_depth_stencil_from, _BYTES _BYTES);
+DEFINE_PRIM(_VOID, kinc_texture_clear, _BYTES _I32 _I32 _I32 _I32 _I32 _I32 _I32);

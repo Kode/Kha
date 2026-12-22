@@ -3,7 +3,7 @@
 
 #include <hl.h>
 
-vbyte *hl_kinc_file_read(vbyte *name, int *size) {
+HL_PRIM vbyte *HL_NAME(kinc_file_read)(vbyte *name, int *size) {
 	kinc_file_reader_t file;
 	if (!kinc_file_reader_open(&file, (char *)name, KINC_FILE_TYPE_SAVE)) {
 		return NULL;
@@ -20,7 +20,7 @@ vbyte *hl_kinc_file_read(vbyte *name, int *size) {
 	return content;
 }
 
-void hl_kinc_file_write(vbyte *name, vbyte *data, int size) {
+HL_PRIM void HL_NAME(kinc_file_write)(vbyte *name, vbyte *data, int size) {
 	kinc_file_writer_t file;
 	if (!kinc_file_writer_open(&file, (char *)name)) {
 		return;
@@ -30,3 +30,6 @@ void hl_kinc_file_write(vbyte *name, vbyte *data, int size) {
 	kinc_file_writer_close(&file);
 	hl_blocking(false);
 }
+
+DEFINE_PRIM(_BYTES, kinc_file_read, _BYTES _REF(_I32));
+DEFINE_PRIM(_VOID, kinc_file_write, _BYTES _BYTES _I32);

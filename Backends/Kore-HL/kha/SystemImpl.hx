@@ -62,7 +62,7 @@ class SystemImpl {
 		Scheduler.start();
 		callback(Window.get(0));
 
-		run_kore();
+		run_kore(frame);
 	}
 
 	public static function initEx(title: String, options: Array<WindowOptions>, windowCallback: Int->Void, callback: Void->Void): Void {}
@@ -394,103 +394,103 @@ class SystemImpl {
 
 	public static function allowUserChange(): Void {}
 
-	@:hlNative("std", "init_kore") static function init_kore(title: hl.Bytes, width: Int, height: Int, samplesPerPixel: Int, vSync: Bool, windowMode: Int,
+	@:hlNative("kha", "init_kore") static function init_kore(title: hl.Bytes, width: Int, height: Int, samplesPerPixel: Int, vSync: Bool, windowMode: Int,
 		windowFeatures: Int): Void {}
 
-	@:hlNative("std", "run_kore") static function run_kore(): Void {}
+	@:hlNative("kha", "run_kore") static function run_kore(frame: Void->Void): Void {}
 
-	@:hlNative("std", "kinc_init_audio") static function kinc_init_audio(callCallback: Int->Void, readSample: Void->FastFloat,
+	@:hlNative("kha", "kinc_init_audio") static function kinc_init_audio(callCallback: Int->Void, readSample: Void->FastFloat,
 		outSamplesPerSecond: hl.Ref<Int>): Void {}
 
-	@:hlNative("std", "kinc_log") static function kinc_log(v: hl.Bytes): Void {}
+	@:hlNative("kha", "kinc_log") static function kinc_log(v: hl.Bytes): Void {}
 
-	@:hlNative("std", "kinc_get_time") static function kinc_get_time(): Float {
+	@:hlNative("kha", "kinc_get_time") static function kinc_get_time(): Float {
 		return 0;
 	}
 
-	@:hlNative("std", "kinc_get_window_width") static function kinc_get_window_width(window: Int): Int {
+	@:hlNative("kha", "kinc_get_window_width") static function kinc_get_window_width(window: Int): Int {
 		return 0;
 	}
 
-	@:hlNative("std", "kinc_get_window_height") static function kinc_get_window_height(window: Int): Int {
+	@:hlNative("kha", "kinc_get_window_height") static function kinc_get_window_height(window: Int): Int {
 		return 0;
 	}
 
-	@:hlNative("std", "kinc_get_system_id") static function kinc_get_system_id(): hl.Bytes {
+	@:hlNative("kha", "kinc_get_system_id") static function kinc_get_system_id(): hl.Bytes {
 		return null;
 	}
 
-	@:hlNative("std", "kinc_vibrate") static function kinc_vibrate(ms: Int): Void {}
+	@:hlNative("kha", "kinc_vibrate") static function kinc_vibrate(ms: Int): Void {}
 
-	@:hlNative("std", "kinc_get_language") static function kinc_get_language(): hl.Bytes {
+	@:hlNative("kha", "kinc_get_language") static function kinc_get_language(): hl.Bytes {
 		return null;
 	}
 
-	@:hlNative("std", "kinc_request_shutdown") static function kinc_request_shutdown(): Void {}
+	@:hlNative("kha", "kinc_request_shutdown") static function kinc_request_shutdown(): Void {}
 
-	@:hlNative("std", "kinc_mouse_lock") static function kinc_mouse_lock(windowId: Int): Void {}
+	@:hlNative("kha", "kinc_mouse_lock") static function kinc_mouse_lock(windowId: Int): Void {}
 
-	@:hlNative("std", "kinc_mouse_unlock") static function kinc_mouse_unlock(windowId: Int): Void {}
+	@:hlNative("kha", "kinc_mouse_unlock") static function kinc_mouse_unlock(windowId: Int): Void {}
 
-	@:hlNative("std", "kinc_can_lock_mouse") static function kinc_can_lock_mouse(windowId: Int): Bool {
+	@:hlNative("kha", "kinc_can_lock_mouse") static function kinc_can_lock_mouse(windowId: Int): Bool {
 		return false;
 	}
 
-	@:hlNative("std", "kinc_is_mouse_locked") static function kinc_is_mouse_locked(windowId: Int): Bool {
+	@:hlNative("kha", "kinc_is_mouse_locked") static function kinc_is_mouse_locked(windowId: Int): Bool {
 		return false;
 	}
 
-	@:hlNative("std", "kinc_show_mouse") static function kinc_show_mouse(show: Bool): Void {}
+	@:hlNative("kha", "kinc_show_mouse") static function kinc_show_mouse(show: Bool): Void {}
 
-	@:hlNative("std", "kinc_system_is_fullscreen") static function kinc_system_is_fullscreen(): Bool {
+	@:hlNative("kha", "kinc_system_is_fullscreen") static function kinc_system_is_fullscreen(): Bool {
 		return false;
 	}
 
-	@:hlNative("std", "kinc_system_request_fullscreen") static function kinc_system_request_fullscreen(): Void {}
+	@:hlNative("kha", "kinc_system_request_fullscreen") static function kinc_system_request_fullscreen(): Void {}
 
-	@:hlNative("std", "kinc_system_exit_fullscreen") static function kinc_system_exit_fullscreen(previousWidth: Int, previousHeight: Int): Void {}
+	@:hlNative("kha", "kinc_system_exit_fullscreen") static function kinc_system_exit_fullscreen(previousWidth: Int, previousHeight: Int): Void {}
 
-	@:hlNative("std", "kinc_register_keyboard") static function kinc_register_keyboard(keyDown: KeyCode->Void, keyUp: KeyCode->Void,
+	@:hlNative("kha", "kinc_register_keyboard") static function kinc_register_keyboard(keyDown: KeyCode->Void, keyUp: KeyCode->Void,
 		keyPress: Int->Void): Void {}
 
-	@:hlNative("std", "kinc_register_mouse") static function kinc_register_mouse(mouseDown: Int->Int->Int->Int->Void, mouseUp: Int->Int->Int->Int->Void,
+	@:hlNative("kha", "kinc_register_mouse") static function kinc_register_mouse(mouseDown: Int->Int->Int->Int->Void, mouseUp: Int->Int->Int->Int->Void,
 		mouseMove: Int->Int->Int->Int->Int->Void, mouseWheel: Int->Int->Void): Void {}
 
-	@:hlNative("std", "kinc_register_pen") static function kinc_register_pen(penDown: Int->Int->Int->Float->Void, penUp: Int->Int->Int->Float->Void,
+	@:hlNative("kha", "kinc_register_pen") static function kinc_register_pen(penDown: Int->Int->Int->Float->Void, penUp: Int->Int->Int->Float->Void,
 		penMove: Int->Int->Int->Float->Void): Void {}
 
-	@:hlNative("std", "kinc_register_gamepad") static function kinc_register_gamepad(gamepadAxis: Int->Int->FastFloat->Void,
+	@:hlNative("kha", "kinc_register_gamepad") static function kinc_register_gamepad(gamepadAxis: Int->Int->FastFloat->Void,
 		gamepadButton: Int->Int->FastFloat->Void): Void {}
 
-	@:hlNative("std", "kinc_register_surface") static function kinc_register_surface(touchStart: Int->Int->Int->Void, touchEnd: Int->Int->Int->Void,
+	@:hlNative("kha", "kinc_register_surface") static function kinc_register_surface(touchStart: Int->Int->Int->Void, touchEnd: Int->Int->Int->Void,
 		touchMove: Int->Int->Int->Void): Void {}
 
-	@:hlNative("std", "kinc_register_sensor") static function kinc_register_sensor(accelerometerChanged: Float->Float->Float->Void,
+	@:hlNative("kha", "kinc_register_sensor") static function kinc_register_sensor(accelerometerChanged: Float->Float->Float->Void,
 		gyroscopeChanged: Float->Float->Float->Void): Void {}
 
-	@:hlNative("std", "kinc_register_callbacks") static function kinc_register_callbacks(foreground: Void->Void, resume: Void->Void, pause: Void->Void,
+	@:hlNative("kha", "kinc_register_callbacks") static function kinc_register_callbacks(foreground: Void->Void, resume: Void->Void, pause: Void->Void,
 		background: Void->Void, shutdown: Void->Void): Void {}
 
-	@:hlNative("std", "kinc_register_dropfiles") static function kinc_register_dropfiles(dropFiles: String->Void): Void {}
+	@:hlNative("kha", "kinc_register_dropfiles") static function kinc_register_dropfiles(dropFiles: String->Void): Void {}
 
-	@:hlNative("std", "kinc_register_copycutpaste") static function kinc_register_copycutpaste(copy: Void->hl.Bytes, cut: Void->hl.Bytes,
+	@:hlNative("kha", "kinc_register_copycutpaste") static function kinc_register_copycutpaste(copy: Void->hl.Bytes, cut: Void->hl.Bytes,
 		paste: hl.Bytes->Void): Void {}
 
-	@:hlNative("std", "kinc_system_change_resolution") static function kinc_system_change_resolution(width: Int, height: Int): Void {}
+	@:hlNative("kha", "kinc_system_change_resolution") static function kinc_system_change_resolution(width: Int, height: Int): Void {}
 
-	@:hlNative("std", "kinc_system_set_keepscreenon") static function kinc_system_set_keepscreenon(on: Bool): Void {}
+	@:hlNative("kha", "kinc_system_set_keepscreenon") static function kinc_system_set_keepscreenon(on: Bool): Void {}
 
-	@:hlNative("std", "kinc_system_load_url") static function kinc_system_load_url(url: hl.Bytes): Void {}
+	@:hlNative("kha", "kinc_system_load_url") static function kinc_system_load_url(url: hl.Bytes): Void {}
 
-	@:hlNative("std", "kinc_get_gamepad_id") static function kinc_get_gamepad_id(index: Int): hl.Bytes {
+	@:hlNative("kha", "kinc_get_gamepad_id") static function kinc_get_gamepad_id(index: Int): hl.Bytes {
 		return null;
 	}
 
-	@:hlNative("std", "kinc_get_gamepad_vendor") static function kinc_get_gamepad_vendor(index: Int): hl.Bytes {
+	@:hlNative("kha", "kinc_get_gamepad_vendor") static function kinc_get_gamepad_vendor(index: Int): hl.Bytes {
 		return null;
 	}
 
-	@:hlNative("std", "kinc_gamepad_connected") static function kinc_gamepad_connected(index: Int): Bool {
+	@:hlNative("kha", "kinc_gamepad_connected") static function kinc_gamepad_connected(index: Int): Bool {
 		return false;
 	}
 }
