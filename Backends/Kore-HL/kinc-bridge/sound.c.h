@@ -174,7 +174,7 @@ vbyte *hl_kinc_sound_decode_vorbis(vbyte *compressedData, int length, int *outSa
 
 	float *uncompressedData;
 	if (*outChannels == 1) {
-		uncompressedData = (float *)malloc(samples * 2 * sizeof(float));
+		uncompressedData = (float *)hl_gc_alloc_noptr(samples * 2 * sizeof(float));
 		for (int i = 0; i < samples; ++i) {
 			uncompressedData[i * 2 + 0] = data[i] / 32767.0f;
 			uncompressedData[i * 2 + 1] = data[i] / 32767.0f;
@@ -182,7 +182,7 @@ vbyte *hl_kinc_sound_decode_vorbis(vbyte *compressedData, int length, int *outSa
 	}
 	else {
 		samples *= *outChannels;
-		uncompressedData = (float *)malloc(samples * sizeof(float));
+		uncompressedData = (float *)hl_gc_alloc_noptr(samples * sizeof(float));
 		for (int i = 0; i < samples; ++i) {
 			uncompressedData[i] = data[i] / 32767.0f;
 		}
