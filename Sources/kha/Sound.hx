@@ -55,6 +55,33 @@ class Sound implements Resource {
 		compressedData = null;
 		done();
 	}
+	#elseif kha_hl
+	public function uncompress(done: Void->Void): Void {
+		if (uncompressedData != null) {
+			done();
+			return;
+		}
+
+		var samples: Int = 0;
+		var channels: Int = 0;
+		var samplesPerSecond: Int = 0;
+
+		var data = kinc_sound_decode_vorbis(compressedData.getData().bytes, compressedData.length, samples, channels, samplesPerSecond);
+
+		length = samples / samplesPerSecond;
+		samples *= channels == 1 ? 2 : channels;
+		uncompressedData = cast new kha.arrays.ByteArray(data, 0, samples * 4);
+		this.channels = channels;
+		this.sampleRate = samplesPerSecond;
+
+		compressedData = null;
+		done();
+	}
+
+	@:hlNative("std", "kinc_sound_decode_vorbis") static function kinc_sound_decode_vorbis(data: hl.Bytes, length: Int, outSamples: hl.Ref<Int>,
+			outChannels: hl.Ref<Int>, outSampleRate: hl.Ref<Int>): Pointer {
+		return null;
+	}
 	#else
 	public function uncompress(done: Void->Void): Void {
 		#if (!kha_no_ogg)
