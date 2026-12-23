@@ -15,7 +15,6 @@ class Sound extends kha.Sound {
 		sampleRate = sampleRateRef.get();
 		length = lengthRef.get();
 		uncompressedData = cast new kha.arrays.ByteArray(data, 0, dataSize[0] * 4);
-		(cast dataSize : kha.arrays.ByteArray).free();
 	}
 
 	function initOgg(filename: String) {
