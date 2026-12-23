@@ -119,8 +119,8 @@ class ImageShaderPainter {
 	static var structure: VertexStructure = null;
 	static inline var bufferSize: Int = 1500;
 	static inline var vertexSize: Int = 6;
-	static var bufferStart: Int;
-	static var bufferIndex: Int;
+	static var bufferStart: Int = 0;
+	static var bufferIndex: Int = 0;
 	static var rectVertexBuffer: VertexBuffer;
 	static var rectVertices: ByteArray;
 	static var indexBuffer: IndexBuffer;
@@ -135,8 +135,6 @@ class ImageShaderPainter {
 
 	public function new(g4: Graphics) {
 		this.g = g4;
-		bufferStart = 0;
-		bufferIndex = 0;
 		initShaders();
 		myPipeline = standardImagePipeline;
 		initBuffers();
@@ -329,13 +327,13 @@ class ColoredShaderPainter {
 	static var structure: VertexStructure = null;
 
 	static inline var bufferSize: Int = 1000;
-	static var bufferIndex: Int;
+	static var bufferIndex: Int = 0;
 	static var rectVertexBuffer: VertexBuffer;
 	static var rectVertices: Float32Array;
 	static var indexBuffer: IndexBuffer;
 
 	static inline var triangleBufferSize: Int = 1000;
-	static var triangleBufferIndex: Int;
+	static var triangleBufferIndex: Int = 0;
 	static var triangleVertexBuffer: VertexBuffer;
 	static var triangleVertices: Float32Array;
 	static var triangleIndexBuffer: IndexBuffer;
@@ -347,8 +345,6 @@ class ColoredShaderPainter {
 
 	public function new(g4: Graphics) {
 		this.g = g4;
-		bufferIndex = 0;
-		triangleBufferIndex = 0;
 		initShaders();
 		myPipeline = standardColorPipeline;
 		initBuffers();
@@ -582,7 +578,7 @@ class TextShaderPainter {
 	static var standardTextPipeline: PipelineCache = null;
 	static var structure: VertexStructure = null;
 	static inline var bufferSize: Int = 1000;
-	static var bufferIndex: Int;
+	static var bufferIndex: Int = 0;
 	static var rectVertexBuffer: VertexBuffer;
 	static var rectVertices: Float32Array;
 	static var indexBuffer: IndexBuffer;
@@ -601,7 +597,6 @@ class TextShaderPainter {
 
 	public function new(g4: Graphics) {
 		this.g = g4;
-		bufferIndex = 0;
 		initShaders();
 		myPipeline = standardTextPipeline;
 		initBuffers();
@@ -1076,6 +1071,9 @@ class Graphics2 extends kha.graphics2.Graphics {
 	}
 
 	override function set_mipmapScaleQuality(value: ImageScaleQuality): ImageScaleQuality {
+		if (value == myMipmapScaleQuality) {
+			return value;
+		}
 		imagePainter.setBilinearMipmapFilter(value == ImageScaleQuality.High);
 		// textPainter.setBilinearMipmapFilter(value == ImageScaleQuality.High); // TODO (DK) implement for fonts as well?
 		return myMipmapScaleQuality = value;
