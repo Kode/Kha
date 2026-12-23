@@ -53,6 +53,7 @@ class Scheduler {
 	// Html5 target can update display frequency after some delay
 	#if (kha_html5 || kha_debug_html5)
 	static var onedifhz(get, never): Float;
+
 	static inline function get_onedifhz(): Float {
 		return 1.0 / Display.primary.frequency;
 	}
@@ -207,11 +208,25 @@ class Scheduler {
 						// this is optimized not to run at exact speed
 						// but to run as fluid as possible
 						var frames = Math.round(delta / onedifhz);
+						var realdif = frames * onedifhz;
+						#if (kha_html5 || kha_debug_html5)
+						// on html5 display hz is estimated and may be VRR
+						final isCloseToDelta = Math.abs(realdif - delta) <= onedifhz * 0.25;
+						if (frames > 0 && isCloseToDelta) {
+							// advance lastTime by realdif instead of delta,
+							// moving small hz difference to next frame
+							now = lastTime + realdif;
+						}
+						else {
+							// realdif is too different from delta,
+							// so use delta to not speed up / slow down updates
+							realdif = delta;
+						}
+						#else
 						if (frames < 1) {
 							return;
 						}
-
-						var realdif = frames * onedifhz;
+						#end
 
 						delta = realdif;
 						for (i in 0...DIF_COUNT - 2) {
