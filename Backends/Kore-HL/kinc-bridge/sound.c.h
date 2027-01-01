@@ -151,7 +151,7 @@ vbyte *hl_kinc_sound_init_wav(vbyte *filename, vbyte *outSize, int *outSampleRat
 
 	free(wave.data);
 
-	float *uncompressedData = (float *)malloc(wave.dataSize * 2 * sizeof(float));
+	float *uncompressedData = (float *)hl_gc_alloc_noptr(wave.dataSize * 2 * sizeof(float));
 	*((unsigned int *)outSize) = wave.dataSize * 2; // Return array size to Kha
 	for (uint32_t i = 0; i < wave.dataSize; i += 1) {
 		uncompressedData[i * 2 + 0] = (float)(left[i] / 32767.0);

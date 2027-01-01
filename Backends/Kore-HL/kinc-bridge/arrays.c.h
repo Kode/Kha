@@ -3,12 +3,7 @@
 #include <stdint.h>
 
 vbyte *hl_kinc_bytebuffer_alloc(int elements) {
-	char *data = (char *)malloc(elements * sizeof(char));
-	return (vbyte *)data;
-}
-
-void hl_kinc_bytebuffer_free(vbyte *bytearray) {
-	free(bytearray);
+	return (vbyte *)hl_gc_alloc_gen(&hlt_bytes, elements, MEM_KIND_NOPTR | MEM_ZERO);
 }
 
 // Get

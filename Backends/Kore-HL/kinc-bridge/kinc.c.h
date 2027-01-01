@@ -48,8 +48,9 @@ static void mix(kinc_a2_buffer_t *buffer, uint32_t samples, void *userdata) {
 		vdynamic *ret;
 		hl_register_thread(&ret);
 		mixThreadregistered = true;
+		hl_blocking(true);
 	}
-	hl_blocking(true);
+	hl_blocking(false);
 #endif
 
 	audioCallCallback(samples * 2);
@@ -66,7 +67,7 @@ static void mix(kinc_a2_buffer_t *buffer, uint32_t samples, void *userdata) {
 	}
 
 #ifdef KINC_MULTITHREADED_AUDIO
-	hl_blocking(false);
+	hl_blocking(true);
 #endif
 }
 

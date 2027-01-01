@@ -40,10 +40,6 @@ abstract ByteArray(ByteArrayPrivate) {
 		return new ByteArray(buffer, 0, byteLength);
 	}
 
-	public inline function free() {
-		this.self.free();
-	}
-
 	public inline function getData(): Pointer {
 		return this.self;
 	}
